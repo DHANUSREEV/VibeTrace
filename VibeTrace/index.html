@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5f2"><meta name="description" content="VibeTrace acoustic-assisted address verification prototype">
+  <title>VibeTrace — Verify by place</title><link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">v</span><span>vibetrace<span class="brand-dot">.</span></span></a><div class="top-status"><span class="status-dot"></span> Prototype environment</div><button class="icon-btn" id="helpButton" aria-label="About VibeTrace">?</button></header>
+  <main class="shell">
+    <aside class="side-rail"><div class="rail-label">VERIFICATION</div><div class="steps"><div class="step active" data-step="1"><span>01</span><b>Address</b></div><div class="step" data-step="2"><span>02</span><b>Sound check</b></div><div class="step" data-step="3"><span>03</span><b>Your result</b></div></div><div class="rail-note"><span class="shield">✳</span><p><b>Privacy by design</b><br>Audio is analyzed in memory. We save a fingerprint hash and verification details.</p></div><div class="rail-footer">BUILT FOR TAMIL NADU<br><span>Sound + location + context</span></div></aside>
+    <section class="main-panel">
+      <div class="page-head"><div><div class="eyebrow">ACOUSTIC ADDRESS VERIFICATION</div><h1 id="pageTitle">Where should we verify?</h1><p id="pageSubtitle">Enter the address you want to confirm. A little local context helps.</p></div><div class="step-counter"><span id="stepNumber">01</span> / 03</div></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <section class="view active" id="addressView">
+        <div class="card address-card"><div class="card-heading"><span class="icon-tile">⌖</span><div><h2>Address details</h2><p>Start with the place you have in mind</p></div></div>
+          <label class="field-label" for="address">Street address or landmark</label><div class="input-wrap"><span>⌖</span><input id="address" maxlength="500" placeholder="e.g. Kannu Nagar, near the temple" autocomplete="street-address" required></div>
+          <div class="field-row"><div class="field"><label class="field-label" for="city">City</label><select id="city"><option>Chennai</option><option>Madurai</option><option>Coimbatore</option><option>Trichy</option><option>Salem</option><option>Thoothukudi</option><option>Other Tamil Nadu city</option></select></div><div class="field"><label class="field-label" for="pincode">PIN code <span class="optional">OPTIONAL</span></label><input id="pincode" inputmode="numeric" maxlength="6" placeholder="600078"></div></div>
+          <div class="field-label landmark-title">What kind of place is nearby?</div><div class="landmark-grid" id="landmarkGrid"></div>
+          <div class="location-box"><div class="location-icon">◎</div><div class="location-copy"><b>Use your current location</b><span id="locationMessage">Optional · helps estimate distance to the address</span></div><button type="button" class="text-button" id="locationButton">Add location <span>→</span></button></div>
+          <button class="primary-button" id="continueButton">Continue to sound check <span>→</span></button>
+        </div>
+        <p class="under-note"><span>✳</span> Your recording is used to check the surrounding soundscape, not to identify you.</p>
+      </section>
+      <section class="view" id="recordView">
+        <div class="card record-card"><div class="card-heading"><span class="icon-tile sound-icon">≈</span><div><h2>Capture the sound around you</h2><p>A 20-second sample helps describe the nearby environment</p></div></div>
+          <div class="record-stage"><div class="record-orbit orbit-one"></div><div class="record-orbit orbit-two"></div><div class="record-center" id="recordCenter"><button id="recordButton" class="record-button" aria-label="Start recording"><span class="mic-icon">●</span></button></div></div>
+          <div class="record-timer" id="recordTimer">00:00 <span>/ 00:20</span></div><p class="record-status" id="recordStatus">Tap the button to begin recording</p>
+          <canvas id="waveform" width="680" height="76" aria-label="Live recording waveform"></canvas>
+          <div class="record-actions"><button class="secondary-button" id="backButton">← Back</button><button class="primary-button disabled" id="analyzeButton" disabled>Analyze recording <span>→</span></button></div>
+          <div class="fallback-note">No microphone? <label for="audioFile" class="upload-link">Upload a WAV file</label><input type="file" id="audioFile" accept="audio/wav,.wav" hidden></div>
+        </div><p class="under-note"><span>◷</span> Best results when the selected landmark is active. You can still continue in quiet surroundings.</p>
+      </section>
+      <section class="view" id="resultView"><div class="card result-card" id="resultContent"><div class="loading-state"><div class="loader"></div><h2>Listening to your place</h2><p>Checking the recording, location and nearby profiles…</p><div class="analysis-list"><span>◉ &nbsp;Reading ambient sound</span><span>⌖ &nbsp;Comparing location signals</span><span>◷ &nbsp;Checking landmark context</span></div></div></div></section>
+      <footer class="page-footer"><span>VIBETRACE <i>·</i> LOCAL DEMO</span><button id="privacyButton">Privacy &amp; data</button></footer>
+    </section>
+  </main>
+  <dialog id="infoDialog"><button class="dialog-close" id="closeDialog">×</button><div class="eyebrow">ABOUT THIS DEMO</div><h2>Proof of place, with sound.</h2><p>VibeTrace explores how ambient audio, GPS and time context could help verify an address. This local demo uses a simple signal heuristic and illustrative profiles; it is not a trained model or an identity check.</p><p>Audio is processed in memory. The server stores an audio hash and verification metadata in a local SQLite database.</p><button class="primary-button" id="dialogDone">Got it</button></dialog>
+  <script src="/static/app.js" defer></script>
+</body></html>
